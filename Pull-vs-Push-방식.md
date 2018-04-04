@@ -6,6 +6,7 @@ Collection은 Iterable을 상속받고 있으므로, Iterable의 기능을 갖�
 Collection이 아니더라도, for-each에는 Iterable을 구현하고 있는 object가 있다면 사용할 수 있다. <br/>
 
 Iterable로 표현을 해보면<br/>
+
 `	Iterable<Integer> iter = () -> new Iterator<Integer>() {
 		int i = 0;
 		final static int MAX = 10;
