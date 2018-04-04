@@ -7,7 +7,7 @@ Collection이 아니더라도, for-each에는 Iterable을 구현하고 있는 ob
 
 Iterable로 표현을 해보면<br/>
 
-`
+```
 	Iterable<Integer> iter = () -> new Iterator<Integer>() {
 		int i = 0;
 		final static int MAX = 10;
@@ -32,5 +32,4 @@ Iterable로 표현을 해보면<br/>
 	for(Iterator<Integer> it = iter.iterator(); it.hasNext();) {
 		System.out.println(it.next());
 	}
-
-`
+```
