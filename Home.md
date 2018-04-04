@@ -3,3 +3,4 @@
 
 ## 주제
 * [[ Push vs Pull 방식]]
+* [[ Duality ]]
