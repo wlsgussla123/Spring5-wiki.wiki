@@ -2,7 +2,7 @@
 쌍대성이라고 불리는 용어. Pull 방식과 Push 방식을 쌍대성이라고 한다. (궁극적인 기능은 똑같으나, 반대 방향으로 표현)<br/>
 List<Integer> list = Arrays.asList(1,2,3 ... 10); 을 통해서 1~10을 찍는 예제를 통해서 Pull 방식과 Push 방식을 알아보자.
 
-* Pull 방식
+## Pull 방식
 
 ```
 	Iterable<Integer> iter = () -> new Iterator<Integer>() {
@@ -37,7 +37,7 @@ List<Integer> list = Arrays.asList(1,2,3 ... 10); 을 통해서 1~10을 찍는 �
 <br/>
 위의 예제를 대표적인 Push방식인 Observer Pattern을 이용해 구현을 해보자.
 
-* Push 방식
+## Push 방식
 
 ```
 	// Observable  Source -> Event/Data -> Observer : Observer를 Observable에 등록. 
