@@ -1,6 +1,6 @@
 # Duality
 쌍대성이라고 불리는 용어. Pull 방식과 Push 방식을 쌍대성이라고 한다. (궁극적인 기능은 똑같으나, 반대 방향으로 표현)<br/>
-`
+
 
 	Iterable<Integer> iter = () -> new Iterator<Integer>() {
 		int i = 0;
@@ -26,4 +26,3 @@
 	for(Iterator<Integer> it = iter.iterator(); it.hasNext();) {
 		System.out.println(it.next());
 	}
-`
