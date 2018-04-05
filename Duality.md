@@ -31,7 +31,7 @@ List<Integer> list = Arrays.asList(1,2,3 ... 10); 을 통해서 1~10을 찍는 �
 	}
 ```
 
-* 위의 방식으로 구현할 수 있는데, 이런 방식을 Pulling 방식이라고 한다. (내가 그 다음 것을 줘! 해서 갖고오고 있다. -> it.next())<br/>
+* 위의 방식으로 구현할 수 있는데, 이런 방식을 Pulling 방식이라고 한다. 내가 그 다음 것을 줘! 해서 갖고오고 있다. -> it.next()<br/>
 * 어떤 소스를 사용하는 쪽에서 끌어오는 방식 <br/>
 * 이와 반대로 Observable이라는 개념이 있는데 이 방식으로 구현한 것이 Pushing 방식이라고 한다. 
 <br/>
@@ -75,6 +75,37 @@ List<Integer> list = Arrays.asList(1,2,3 ... 10); 을 통해서 1~10을 찍는 �
 ```
 
 자바에서는 기본적으로 Observer Pattern을 위한 API를 제공한다. (자바 1.0부터 존재하던 API)</br>
-실행하면 출력내용은 동일한다. 대표적인 Duality의 예인데 옵저버 패턴은 <b>Iterator</b>처럼 필요한 데이터를 가져와서(pull) 출력하는 것이 아니라 필요한 데이터를 전달(push)해서 출력을 한다.</br></br>
+실행하면 출력내용은 동일하지만 여러 개의 observer들이 동시에 변경 내용을 받을 수 있다는 장점이 있다. 위의 예제는 Duality의 예인데 옵저버 패턴은 <b>Iterator</b>처럼 필요한 데이터를 가져와서(pull) 출력하는 것이 아니라 필요한 데이터를 전달(push)해서 출력을 한다는 것이 핵심이다.</br></br>
 
-위의 예제에서 문제점이 존재한다. 이벤트가 언제 발생하는지 모르는데 메인 스레드를 가로 막고있으면 안 되니 observable이 비동기적으로 동작해야 한다는 것이다.
+추가적으로 위의 예를 수정할 점이 무엇일까? 바로 이벤트가 언제 발생하는지 모르는데 메인 스레드를 가로막고 있다는 것이다. 따라서 observable이 비동기적으로 동작하도록 수정할 수 있다. 다음 코드를 보자. </br>
+
+```
+	static class IntObservable extends Observable implements Runnable {
+	       ... 생략 (위 코드와 동일)
+	}
+	
+	public static void main(String args[]) {
+		// subscriber (= observer)
+		// Observable에게 등록되어 변화가 생기면 전파받는다.
+		// update 메서드를 통하여 전파 받은 내용으로 작업을 한다.
+		Observer ob = new Observer() {
+			@Override
+			public void update(Observable o, Object arg) {
+				System.out.println(Thread.currentThread().getName() +  " " + arg);
+			}
+		};
+		
+		IntObservable io = new IntObservable();
+		io.addObserver(ob); // IntObservable이 던지는 이벤트는 ob 옵저버가 받는다.
+		
+		ExecutorService es = Executors.newSingleThreadExecutor(); // 스레드를 하나 할당 받는다.
+		es.execute(io); // Runnable 인터페이스를 구현한 객체를 실행하면 run이 돌아간다.
+
+		System.out.println("EXIT");
+		es.shutdown();
+	}
+```
+</br>
+위의 코드를 보면 Push 방식으로 observer 패턴을 이용하면 별개의 스레드에서 동작하는 코드를 손쉽게 작성할 수 있다. 반대로, Pulling 방식(Iterator)으로 멀티 스레딩 코드를 작성하려면 꽤나 까다로운 코드가 나올 것이다. </br>
+
+이 두 방식의 차이가 리액티브 프로그래밍의 시발점이라고 할 수 있다.
