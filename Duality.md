@@ -73,3 +73,6 @@ List<Integer> list = Arrays.asList(1,2,3 ... 10); 을 통해서 1~10을 찍는 �
 		io.run();
 	}
 ```
+
+자바에서는 기본적으로 Observer Pattern을 위한 API를 제공한다. (자바 1.0부터 존재하던 API)</br>
+실행하면 출력내용은 동일한다. 대표적인 Duality의 예인데 옵저버 패턴은 <b>Iterator</b>처럼 필요한 데이터를 가져와서(pull) 출력하는 것이 아니라 필요한 데이터를 전달(push)해서 출력을 한다.
